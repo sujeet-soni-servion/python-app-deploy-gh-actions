@@ -1,5 +1,7 @@
 from typing import Annotated
+
 from fastapi import APIRouter, Depends, HTTPException, status
+
 from app.models import models
 
 router = APIRouter(prefix="/menu", tags=["menu"])

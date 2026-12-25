@@ -18,6 +18,7 @@
 - Tool versions are pinned in `requirements-dev.txt` for repeatable runs.
 - Test, coverage and audit reports are uploaded as run artifacts, also on failure.
 - Audit results are written to the run summary page.
+- This repository uses SHA-256 object IDs, so `actions/checkout` must be v6.0.3 or later (`@v7` here).
 - Actions are pinned to major version tags. Pin to commit SHAs if your policy requires it.
 
 ## Local verification (2026-12-25, Windows, Python 3.12.10)
@@ -27,8 +28,8 @@ These are local results, **not** a GitHub Actions run.
 | Check | Result |
 | --- | --- |
 | `ruff check .` | All checks passed |
-| `ruff format --check .` | 3 files already formatted |
-| `pytest` with coverage | 3 passed, 100% coverage |
+| `ruff format --check .` | 15 files already formatted |
+| `pytest` with coverage | 6 passed, 89% coverage |
 | `pip-audit` | No known vulnerabilities found |
 | `actionlint` on `ci.yml` | No errors |
 
@@ -44,30 +45,12 @@ Python 3.11 and 3.13 and the Ubuntu runner have not been tested.
 
 ### Steps
 
-1. Create an empty repository on GitHub.
-2. In this folder, run each command in turn:
-
-   ```powershell
-   git init -b main
-   git add .
-   git commit -m "Add CI workflow"
-   git remote add origin https://github.com/<owner>/<repo>.git
-   git push -u origin main
-   ```
-
-3. Open a pull request from a new branch:
-
-   ```powershell
-   git switch -c ci-validation
-   git commit --allow-empty -m "Validate CI on a pull request"
-   git push -u origin ci-validation
-   ```
-
-4. On GitHub, open the pull request and wait for the checks to pass.
-5. Screenshot the green run, the pull request checks and the run summary. Record the links:
+1. Commit the changes on `main` and push, which starts a CI run.
+2. For pull request evidence, open a pull request into `main` from any other branch.
+3. Screenshot the green run, the pull request checks and the run summary. Record the links:
    - Green run URL:
    - Pull request URL:
-6. Optional: in branch protection for `main`, require the `CI success` check.
+4. Optional: in branch protection for `main`, require the `CI success` check.
 
 ## Using this with an existing project
 
