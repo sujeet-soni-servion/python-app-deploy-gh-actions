@@ -13,7 +13,7 @@ permissions:
 
 # Cancel superseded runs on the same branch or pull request.
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
+  group: ci-${{ github.workflow }}
   cancel-in-progress: true
 
 env:
