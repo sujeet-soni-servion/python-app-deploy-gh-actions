@@ -13,7 +13,7 @@ permissions:
 
 # Cancel superseded runs on the same branch or pull request.
 concurrency:
-  group: ci-${{ github.workflow }}
+  group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 env:
@@ -34,7 +34,7 @@ jobs:
           cache-dependency-path: requirements*.txt
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip install -r requirements.txt -r requirements-dev.txt
 
       - name: Ruff lint
         run: ruff check --output-format=github .
@@ -60,7 +60,7 @@ jobs:
           cache-dependency-path: requirements*.txt
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: pip install -r requirements.txt -r requirements-dev.txt
 
       - name: Run Pytest with coverage
         run: >
@@ -94,12 +94,12 @@ jobs:
           cache-dependency-path: requirements*.txt
 
       - name: Install pip-audit
-        run: pip install -r requirements.txt
+        run: pip install -r requirements-dev.txt
 
       - name: Audit dependencies
         shell: bash # enables pipefail, so a finding still fails the step
         run: |
-          pip-audit -r requirements.txt \
+          pip-audit -r requirements.txt -r requirements-dev.txt \
             --desc --format markdown --output pip-audit-report.md \
             2>&1 | tee pip-audit-summary.txt
 
